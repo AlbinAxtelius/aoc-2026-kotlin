@@ -1,0 +1,46 @@
+{
+  // F5 = debug, Ctrl+F5 = run without debugging. Pick a configuration in the Run and Debug panel.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run latest day",
+      "type": "intellij_jvm",
+      "request": "launch",
+      "mainClass": "MainKt",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Run day…",
+      "type": "intellij_jvm",
+      "request": "launch",
+      "mainClass": "MainKt",
+      "args": ["${input:day}"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Run all days",
+      "type": "intellij_jvm",
+      "request": "launch",
+      "mainClass": "MainKt",
+      "args": ["all"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      // Starts the day's tests in Gradle, suspended, then attaches the debugger to them
+      "name": "Debug day's tests…",
+      "type": "intellij_jvm",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005,
+      "preLaunchTask": "Debug tests (wait for debugger)"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number, two digits (e.g. 05)",
+      "default": "01"
+    }
+  ]
+}

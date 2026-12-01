@@ -1,0 +1,68 @@
+{
+  // Terminal → Run Task…  (Cmd+Shift+B runs the default build task, "Run latest day")
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run latest day",
+      "type": "shell",
+      "command": "./gradlew run -q",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run day…",
+      "type": "shell",
+      "command": "./gradlew run -q --args='${input:day}'",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run all days",
+      "type": "shell",
+      "command": "./gradlew run -q --args=all",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test all days",
+      "type": "shell",
+      "command": "./gradlew test",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test day…",
+      "type": "shell",
+      "command": "./gradlew test --rerun --tests 'days.Day${input:day}Test'",
+      "problemMatcher": []
+    },
+    {
+      "label": "New day…",
+      "type": "shell",
+      "command": "./new-day.sh ${input:day}",
+      "problemMatcher": []
+    },
+    {
+      // Used by the "Debug day's tests…" launch configuration
+      "label": "Debug tests (wait for debugger)",
+      "type": "shell",
+      "command": "./gradlew test --rerun --tests 'days.Day${input:day}Test' --debug-jvm",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "gradle-debug",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Starting a Gradle Daemon|> Task",
+          "endsPattern": "Listening for transport dt_socket at address: 5005"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number, two digits (e.g. 05)",
+      "default": "01"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  // Homebrew's JDK isn't on the system path; make it visible to terminals and tasks
+  "terminal.integrated.env.osx": {
+    "JAVA_HOME": "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
+  }
+}

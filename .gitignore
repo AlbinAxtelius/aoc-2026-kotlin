@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+.kotlin/
+*.iml
+.DS_Store
+
+# Puzzle inputs are personal and shouldn't be shared publicly
+input/
+.aoc-session
